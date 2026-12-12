@@ -1,0 +1,5 @@
+2026-12-12T15:58:20.619276+07:00
+python src/run.py rollback --to-version 2 --reason "Khôi phục phiên bản ổn định sau khi phát hiện regression" --ticket INC-2601
+Đã rollback: production -> v2 (release rel-148d233dc8)
+Exit code 0
+time.perf_counter (CLI wall time) = 1.860860 s

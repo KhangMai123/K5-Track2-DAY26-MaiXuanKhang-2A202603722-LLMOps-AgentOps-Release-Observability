@@ -1,0 +1,33 @@
+GET /api/public/v2/observations · 2026-12-12 08:51–09:00 UTC · Langfuse Cloud EU
+Report | run_id | version | dataset | traces verified | tool spans
+cp-b2-v2-peak.json | eval-peak-d779f53a | v2-875fddb2 | ds-efeac32ab0 | 20 | 17
+cp3-temperature.json | eval-main-96665e57 | cand-b3397584 | ds-306cb50aad | 20 | 8
+cp3-v1-limit10.json | eval-main-be69026d | v1-417e8368 | ds-306cb50aad | 10 | 5
+cp4-v2.json | eval-main-adb6a7dc | cand-875fddb2 | ds-306cb50aad | 20 | 8
+cp5-v2-restored.json | eval-main-3a162e70 | v2-875fddb2 | ds-306cb50aad | 20 | 8
+eval-v1-417e8368.json | eval-main-1191172c | v1-417e8368 | ds-306cb50aad | 20 | 8
+eval-v3-hotfix-5bcadfc7.json | eval-main-8bbbb1d0 | v3-5bcadfc7 | ds-306cb50aad | 20 | 8
+rel-2f6100d2fc-baseline.json | baseline-fe842178 | v2-875fddb2 | ds-306cb50aad | 20 | 8
+rel-2f6100d2fc-candidate.json | candidate-4b043ba2 | cand-5bcadfc7 | ds-306cb50aad | 20 | 8
+rel-4bdfcf247e-baseline.json | baseline-8e58157b | v1-417e8368 | ds-306cb50aad | 20 | 8
+rel-4bdfcf247e-candidate.json | candidate-8154a96b | cand-875fddb2 | ds-306cb50aad | 20 | 8
+rel-bbb2a0a167-baseline.json | baseline-077a4a2e | v1-417e8368 | ds-306cb50aad | 20 | 8
+rel-bbb2a0a167-candidate.json | candidate-7c56ac0b | cand-875fddb2 | ds-306cb50aad | 20 | 8
+rel-d0c1737cca-baseline.json | baseline-dbce1538 | v2-875fddb2 | ds-306cb50aad | 20 | 8
+rel-d0c1737cca-candidate.json | candidate-4ce6f7ae | cand-5bcadfc7 | ds-306cb50aad | 20 | 8
+
+Langfuse prompt production: v2 sha256:875fddb201a6c49b
+
+Report | ticket | traceId | version | model | latency_ms_simulated | totalCost (USD) | output
+cp4-v2.json | T003 | 4b6d95ba836fd5ec7fd4aae1d9623beb | cand-875fddb2 | logix-mini | 1076.2 | 0.00007905 | {"category": "giao_tre", "priority": "P1", "escalate": true, "summary": "[giao_tre/P1] Đơn LX571497 của tôi đặt giao tới Vinh đã trễ 5 ngày so với hẹn mà chư"}
+cp4-v2.json | T007 | 6679a2471a455e6ad890d43139d8f3d9 | cand-875fddb2 | logix-mini | 917.7 | 0.00007740 | {"category": "hang_hong", "priority": "P2", "escalate": true, "summary": "[hang_hong/P2] Đơn LX614883: ghế văn phòng giao tới bị nứt, không dùng được. Tôi đã t"}
+cp5-v2-restored.json | T003 | bcc2ea2be24041d6a12fc206d6656a5b | v2-875fddb2 | logix-mini | 1076.2 | 0.00007905 | {"category": "giao_tre", "priority": "P1", "escalate": true, "summary": "[giao_tre/P1] Đơn LX571497 của tôi đặt giao tới Vinh đã trễ 5 ngày so với hẹn mà chư"}
+cp5-v2-restored.json | T007 | c6af4b747b2746cbde35d484405bb33a | v2-875fddb2 | logix-mini | 917.7 | 0.00007740 | {"category": "hang_hong", "priority": "P2", "escalate": true, "summary": "[hang_hong/P2] Đơn LX614883: ghế văn phòng giao tới bị nứt, không dùng được. Tôi đã t"}
+eval-v1-417e8368.json | T003 | edb716107f3dbaae41cddd294dd8ba01 | v1-417e8368 | logix-mini | 1041 | 0.00006585 | {"category": "giao_tre", "priority": "P3", "escalate": true, "summary": "[giao_tre/P3] Đơn LX571497 của tôi đặt giao tới Vinh đã trễ 5 ngày so với hẹn mà chư"}
+eval-v1-417e8368.json | T007 | 5630634e3317788e322a6b12ab46ea81 | v1-417e8368 | logix-mini | 882.5 | 0.00006420 | {"category": "hang_hong", "priority": "P2", "escalate": true, "summary": "[hang_hong/P2] Đơn LX614883: ghế văn phòng giao tới bị nứt, không dùng được. Tôi đã t"}
+eval-v3-hotfix-5bcadfc7.json | T003 | b0adbe3799737d8edfee307f747880a5 | v3-5bcadfc7 | logix-pro | 1915.8 | 0.00131750 | {"category": "giao_tre", "priority": "P1", "escalate": true, "summary": "[giao_tre/P1] Đơn LX571497 của tôi đặt giao tới Vinh đã trễ 5 ngày so với hẹn mà chư"}
+eval-v3-hotfix-5bcadfc7.json | T007 | 36dee093b780c2c64931ad8b362ed207 | v3-5bcadfc7 | logix-pro | 1755.1 | 0.00129000 | {"category": "hang_hong", "priority": "P2", "escalate": true, "summary": "[hang_hong/P2] Đơn LX614883: ghế văn phòng giao tới bị nứt, không dùng được. Tôi đã t"}
+rel-d0c1737cca-baseline.json | T003 | 2b3508a681cc7bf58c5c5ff96ea29fae | v2-875fddb2 | logix-mini | 1076.2 | 0.00007905 | {"category": "giao_tre", "priority": "P1", "escalate": true, "summary": "[giao_tre/P1] Đơn LX571497 của tôi đặt giao tới Vinh đã trễ 5 ngày so với hẹn mà chư"}
+rel-d0c1737cca-baseline.json | T007 | ef9251bad54a086780c6dfd6e0d01ed8 | v2-875fddb2 | logix-mini | 917.7 | 0.00007740 | {"category": "hang_hong", "priority": "P2", "escalate": true, "summary": "[hang_hong/P2] Đơn LX614883: ghế văn phòng giao tới bị nứt, không dùng được. Tôi đã t"}
+rel-d0c1737cca-candidate.json | T003 | eb38ac7adceed9e133326fa0b5ceba4e | cand-5bcadfc7 | logix-pro | 1915.8 | 0.00131750 | {"category": "giao_tre", "priority": "P1", "escalate": true, "summary": "[giao_tre/P1] Đơn LX571497 của tôi đặt giao tới Vinh đã trễ 5 ngày so với hẹn mà chư"}
+rel-d0c1737cca-candidate.json | T007 | 39ee38d2bbfc3d8cb97ad023d2a1e6c7 | cand-5bcadfc7 | logix-pro | 1755.1 | 0.00129000 | {"category": "hang_hong", "priority": "P2", "escalate": true, "summary": "[hang_hong/P2] Đơn LX614883: ghế văn phòng giao tới bị nứt, không dùng được. Tôi đã t"}

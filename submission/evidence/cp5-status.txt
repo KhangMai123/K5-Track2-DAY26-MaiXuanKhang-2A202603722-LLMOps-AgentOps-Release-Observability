@@ -1,0 +1,14 @@
+2026-12-12T15:58:31+07:00
+python src/run.py status
+production -> v2 sha256:875fddb201a6c49b (release/bundles/v2.yaml)
+  v1 sha256:417e8368e80dc27a logix-mini release/bundles/v1.yaml | v1 baseline production
+  v2 sha256:875fddb201a6c49b logix-mini release/bundles/v2.yaml | Phân biệt P1–P3, nêu điều kiện chuyển cấp và ví dụ yêu cầu thông tin. <- production
+  v3 sha256:5bcadfc753e6437f logix-pro  release/bundles/v3-hotfix.yaml | Nâng model để tăng chất lượng phân loại
+
+Audit gần nhất:
+  2026-12-12T08:57:07+00:00 rel-4bdfcf247e INCONCLUSIVE paused             v2 -> production v1
+  2026-12-12T08:57:13+00:00 rel-bbb2a0a167 PASS         promoted           v2 -> production v2
+  2026-12-12T08:57:43+00:00 rel-d0c1737cca FAIL         blocked            v3 -> production v2
+  2026-12-12T08:58:16+00:00 rel-2f6100d2fc FAIL         override-promoted  v3 -> production v3
+  2026-12-12T08:58:22+00:00 rel-148d233dc8 ROLLBACK     rolled-back        v2 -> production v2
+Exit code 0

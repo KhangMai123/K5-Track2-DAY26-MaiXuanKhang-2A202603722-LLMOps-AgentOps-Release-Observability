@@ -1,0 +1,8 @@
+2026-12-12T15:57:20+07:00
+python src/run.py diff --a release/bundles/v2.yaml --b release/bundles/v3-hotfix.yaml
+v2.yaml sha256:875fddb201a6c49b  vs  v3-hotfix.yaml sha256:5bcadfc753e6437f
+Trường pinned khác nhau: ['model']
+  model:
+    - "logix-mini"
+    + "logix-pro"
+Exit code 0

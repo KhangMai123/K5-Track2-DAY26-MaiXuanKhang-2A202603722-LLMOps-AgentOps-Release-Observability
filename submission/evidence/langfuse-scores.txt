@@ -1,0 +1,32 @@
+Langfuse Cloud EU · GET /api/public/v3/scores?fields=subject,details · 2026-12-12 08:51–09:00 UTC
+Report | json_valid scores | field_accuracy scores | verified against ticket outputs
+cp-b2-v2-peak.json | 20 | 20 | OK
+cp3-temperature.json | 20 | 20 | OK
+cp3-v1-limit10.json | 10 | 10 | OK
+cp4-v2.json | 20 | 20 | OK
+cp5-v2-restored.json | 20 | 20 | OK
+eval-v1-417e8368.json | 20 | 20 | OK
+eval-v3-hotfix-5bcadfc7.json | 20 | 20 | OK
+rel-2f6100d2fc-baseline.json | 20 | 20 | OK
+rel-2f6100d2fc-candidate.json | 20 | 20 | OK
+rel-4bdfcf247e-baseline.json | 20 | 12 | OK
+rel-4bdfcf247e-candidate.json | 20 | 12 | OK
+rel-bbb2a0a167-baseline.json | 20 | 20 | OK
+rel-bbb2a0a167-candidate.json | 20 | 20 | OK
+rel-d0c1737cca-baseline.json | 20 | 20 | OK
+rel-d0c1737cca-candidate.json | 20 | 20 | OK
+Total | 290 | 274 | OK
+
+Report | ticket | traceId | json_valid | field_accuracy
+cp4-v2.json | T003 | 4b6d95ba836fd5ec7fd4aae1d9623beb | 1 | 1.000000
+cp4-v2.json | T007 | 6679a2471a455e6ad890d43139d8f3d9 | 1 | 0.666667
+cp5-v2-restored.json | T003 | bcc2ea2be24041d6a12fc206d6656a5b | 1 | 1.000000
+cp5-v2-restored.json | T007 | c6af4b747b2746cbde35d484405bb33a | 1 | 0.666667
+eval-v1-417e8368.json | T003 | edb716107f3dbaae41cddd294dd8ba01 | 1 | 0.666667
+eval-v1-417e8368.json | T007 | 5630634e3317788e322a6b12ab46ea81 | 1 | 0.666667
+eval-v3-hotfix-5bcadfc7.json | T003 | b0adbe3799737d8edfee307f747880a5 | 1 | 1.000000
+eval-v3-hotfix-5bcadfc7.json | T007 | 36dee093b780c2c64931ad8b362ed207 | 1 | 0.666667
+rel-d0c1737cca-baseline.json | T003 | 2b3508a681cc7bf58c5c5ff96ea29fae | 1 | 1.000000
+rel-d0c1737cca-baseline.json | T007 | ef9251bad54a086780c6dfd6e0d01ed8 | 1 | 0.666667
+rel-d0c1737cca-candidate.json | T003 | eb38ac7adceed9e133326fa0b5ceba4e | 1 | 1.000000
+rel-d0c1737cca-candidate.json | T007 | 39ee38d2bbfc3d8cb97ad023d2a1e6c7 | 1 | 0.666667
