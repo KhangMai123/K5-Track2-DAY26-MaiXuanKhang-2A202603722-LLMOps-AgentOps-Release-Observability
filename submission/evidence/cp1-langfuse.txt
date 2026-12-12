@@ -1,0 +1,43 @@
+Langfuse Cloud · GET /api/public/v2/observations + GET /api/public/v3/scores (subject,details)
+
+Example 1 · 87adafde9647a37bb924ae927a80e567
+2026-12-12T08:52:06.635Z dd944e2e0caf4dea - CHAIN invocation [hello_app] invocation [hello_app] - -
+2026-12-12T08:52:06.676Z 423cd6f3ec1d5527 dd944e2e0caf4dea AGENT agent_run [hello_agent] - - -
+Hello Langfuse 👋
+2026-12-12T08:52:07.022Z bfee45f23294f423 423cd6f3ec1d5527 GENERATION call_llm - gemini-4-hydrogen {'input': 86, 'output': 13, 'output_reasoning_tokens': 43, 'total': 142}
+2026-12-12T08:52:22.099Z 8e1d163e3c5d7854 423cd6f3ec1d5527 TOOL say_hello - - -
+{'greeting': 'Hello Langfuse 👋'}
+2026-12-12T08:52:22.101Z 3241e1b39a470957 423cd6f3ec1d5527 GENERATION call_llm - gemini-4-hydrogen {'input': 166, 'output': 5, 'output_reasoning_tokens': 15, 'total': 186}
+
+Example 2 · 7d15378931e87b179c9c16a8e26c71ca
+2026-12-12T08:52:23.339Z c6eae54ec912f276 - CHAIN invocation [hello_app] hello-agent-request - -
+2026-12-12T08:52:23.349Z e8de5e82fd5c443b c6eae54ec912f276 AGENT agent_run [hello_agent] hello-agent-request - -
+Hello Langfuse 👋
+2026-12-12T08:52:23.350Z 8d17bb12c509cdc3 e8de5e82fd5c443b GENERATION call_llm hello-agent-request gemini-4-hydrogen {'input': 86, 'output': 13, 'output_reasoning_tokens': 39, 'total': 138}
+2026-12-12T08:52:27.953Z d6c02e47eeceb48f e8de5e82fd5c443b TOOL say_hello hello-agent-request - -
+{'greeting': 'Hello Langfuse 👋'}
+2026-12-12T08:52:27.955Z 6b02dacd9f5542d9 e8de5e82fd5c443b GENERATION call_llm hello-agent-request gemini-4-hydrogen {'input': 162, 'output': 5, 'output_reasoning_tokens': 15, 'total': 182}
+tags=['google-adk', 'cookbook'] example=named-trace
+
+Example 3 · 82b972fcafa8e07bccf075ceebf04e4c
+2026-12-12T08:52:29.376Z 457359e81459acfb - CHAIN invocation [hello_app] research-pipeline - -
+2026-12-12T08:52:29.376Z 2d0540ad78b201a4 457359e81459acfb CHAIN invoke_workflow research_pipeline research-pipeline - -
+2026-12-12T08:52:29.395Z bfe45d41323c677f 2d0540ad78b201a4 AGENT agent_run [researcher] research-pipeline - -
+* Langfuse is an open-source LLM engineering platform designed to help teams trace, monitor, and debug large language model applications.
+* It offers integrated tools for prompt management, cost and latency tracking, and model evaluations, and can be used via its managed cloud or self-hosted.
+2026-12-12T08:52:29.396Z e1842815e6b29732 bfe45d41323c677f GENERATION call_llm research-pipeline gemini-4-hydrogen {'input': 57, 'output': 59, 'output_reasoning_tokens': 363, 'total': 479}
+2026-12-12T08:54:36.127Z 2f1b7b5f0108cbe1 2d0540ad78b201a4 AGENT agent_run [writer] research-pipeline - -
+Whether you prefer a managed cloud or self-hosting, Langfuse is an open-source LLM engineering platform designed to help teams trace, monitor, and debug their large language model applications with integrated tools for prompt management, cost and latency tracking, and model evaluations!
+2026-12-12T08:54:36.128Z 0e0f7152a056f7cd 2f1b7b5f0108cbe1 GENERATION call_llm research-pipeline gemini-4-hydrogen {'input': 162, 'output': 53, 'output_reasoning_tokens': 806, 'total': 1021}
+Writer input (0e0f7152a056f7cd) contains researcher output (bfe45d41323c677f): True
+
+Example 4 · 175774481f88c5fbe3b665068db532c6
+2026-12-12T08:54:40.957Z 8041c7e482c78965 ccc2014394390df9 SPAN adk-request adk-request - -
+2026-12-12T08:54:40.957Z 367cf93390faeb06 8041c7e482c78965 CHAIN invocation [hello_app] - - -
+2026-12-12T08:54:40.967Z a2771fa93455b583 367cf93390faeb06 AGENT agent_run [hello_agent] - - -
+Hello Langfuse 👋
+2026-12-12T08:54:40.968Z ac9f23e4995a89c0 a2771fa93455b583 GENERATION call_llm - gemini-4-hydrogen {'input': 86, 'output': 13, 'output_reasoning_tokens': 45, 'total': 144}
+2026-12-12T08:54:46.710Z e91bf8e282326a15 a2771fa93455b583 TOOL say_hello - - -
+{'greeting': 'Hello Langfuse 👋'}
+2026-12-12T08:54:46.711Z 1876b8ac639b837b a2771fa93455b583 GENERATION call_llm - gemini-4-hydrogen {'input': 168, 'output': 5, 'output_reasoning_tokens': 24, 'total': 197}
+{'subject': {'kind': 'trace', 'id': '175774481f88c5fbe3b665068db532c6'}, 'name': 'user-feedback', 'value': 1, 'dataType': 'NUMERIC', 'comment': 'The answer was helpful.', 'timestamp': '2026-12-12T08:54:48.015Z'}

@@ -7,6 +7,8 @@ Ba kết quả:
 - INCONCLUSIVE: chưa đủ bằng chứng -> KHÔNG được coi là pass.
 """
 
+import math
+
 DECISIONS = ("PASS", "FAIL", "INCONCLUSIVE")
 REQUIRED_METRICS = ("n", "judge_coverage", "json_valid_rate", "score", "tool_error_rate",
                     "p95_latency_ms", "cost_per_item_usd")
@@ -59,5 +61,35 @@ def decide(baseline: dict, candidate: dict, policy: dict) -> dict:
     Lưu ý: "score_drop" so với baseline chứ không so với một ngưỡng tuyệt đối, để bắt được trường hợp
     "tụt vài điểm nhưng vẫn trên ngưỡng" (slide §3, eval gate trong thực tế).
     """
-    # TODO CP3: hoàn thành hàm này. Dùng hàm check() ở trên để tạo từng check.
-    raise NotImplementedError("TODO CP3: decide")
+    reasons = []
+    result = {"decision": "INCONCLUSIVE", "policy_version": policy["policy_version"],
+              "checks": [], "reasons": reasons}
+    for side, metrics in (("baseline", baseline), ("candidate", candidate)):
+        for key in REQUIRED_METRICS:
+            value = metrics.get(key)
+            if type(value) not in (int, float) or not math.isfinite(value):
+                reasons.append(f"{side}.{key} thiếu hoặc không hợp lệ")
+            elif key == "n" and value < policy["min_samples"]:
+                reasons.append(f"{side}.n = {value} < {policy['min_samples']}")
+            elif key == "judge_coverage" and value + EPS < policy["min_judge_coverage"]:
+                reasons.append(f"{side}.judge_coverage = {value} < {policy['min_judge_coverage']}")
+            elif side == "baseline" and key in ("p95_latency_ms", "cost_per_item_usd") and value <= 0:
+                reasons.append(f"baseline.{key} phải lớn hơn 0")
+    if reasons:
+        return result
+
+    absolute, relative = policy["absolute"], policy["relative"]
+    result["checks"] = [
+        check("json_valid_rate", candidate["json_valid_rate"], ">=", absolute["json_valid_rate_min"]),
+        check("tool_error_rate", candidate["tool_error_rate"], "<=", absolute["tool_error_rate_max"]),
+        check("score_drop", baseline["score"] - candidate["score"], "<=", relative["score_drop_max"]),
+        check("p95_latency_ratio", candidate["p95_latency_ms"] / baseline["p95_latency_ms"],
+              "<=", relative["p95_latency_ratio_max"]),
+        check("cost_ratio", candidate["cost_per_item_usd"] / baseline["cost_per_item_usd"],
+              "<=", relative["cost_ratio_max"]),
+    ]
+    for item in result["checks"]:
+        if not item["ok"]:
+            reasons.append(f"{item['name']} = {item['value']:.6g}, yêu cầu {item['op']} {item['threshold']}")
+    result["decision"] = "FAIL" if reasons else "PASS"
+    return result

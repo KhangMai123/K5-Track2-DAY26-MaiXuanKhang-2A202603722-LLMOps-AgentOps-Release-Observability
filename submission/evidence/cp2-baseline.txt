@@ -1,0 +1,6 @@
+2026-12-12T15:53:20+07:00
+python src/run.py eval --label production
+v1.yaml [sha256:417e8368e80dc27a] dataset ds-306cb50aad
+  n=20 (chấm 20, coverage 100.0%) | score 66.7% [cat 85.0%, pri 50.0%, esc 65.0%] | json_valid 100.0% | tool_err 0.0% | p95 1062 ms | cost/item $0.000064
+  report: D:\Lab\Lab26\submission\reports\eval-v1-417e8368.json
+Exit code 0
